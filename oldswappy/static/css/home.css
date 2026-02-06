@@ -1,0 +1,8 @@
+.carousel-strip { padding: 0 2.5rem; }
+.strip { overflow-x: auto; scroll-snap-type: x mandatory; }
+.strip::-webkit-scrollbar { height: 8px; }
+.strip::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+.item { width: 320px; flex-shrink: 0; scroll-snap-align: center; border-radius: .75rem; overflow: hidden; }
+.nav-left, .nav-right { position: absolute; top: 50%; transform: translateY(-50%); }
+.nav-left { left: .5rem; }
+.nav-right { right: .5rem; }

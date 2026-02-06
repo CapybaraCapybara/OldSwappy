@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Edit Listing{% endblock %}
+{% block content %}
+<h1 class="h4 mb-3">แก้ไขรายการ: {{ listing.title }}</h1>
+
+<form method="post" enctype="multipart/form-data" class="card p-3 shadow-sm">
+  {% csrf_token %}
+  {% if form.errors %}
+    <div class="alert alert-danger">{{ form.errors }}</div>
+  {% endif %}
+
+  <div class="mb-3">
+    <label class="form-label">ชื่อรายการ</label>
+    {{ form.title }}
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">รายละเอียด</label>
+    {{ form.description }}
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">สภาพ</label>
+    {{ form.condition }}
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">ราคาอ้างอิง</label>
+    {{ form.reference_price }}
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">รูปเก่าของคุณ</label>
+    <div class="d-flex flex-wrap gap-3">
+      {% for img in images %}
+        <div class="text-center">
+          <img src="{{ img.image.url }}" width="120" class="rounded mb-2">
+          <div>
+            <input type="checkbox" name="delete_images" value="{{ img.id }}">
+            <small>ลบ</small>
+          </div>
+        </div>
+      {% empty %}
+        <p class="text-muted">ยังไม่มีรูป</p>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">รูปภาพ</label>
+    <input type="file" name="images" accept="image/*" multiple class="form-control">
+  </div>
+
+  <button type="submit" class="btn btn-primary">บันทึก</button>
+  <a href="{% url 'my_list' %}" class="btn btn-outline-secondary">ยกเลิก</a>
+</form>
+{% endblock %}

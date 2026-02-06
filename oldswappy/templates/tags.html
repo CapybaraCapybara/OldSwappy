@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}จัดการ Tags & Categories{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">จัดการ Tags และ Categories</h2>
+
+<div class="row">
+  <!-- ส่วนของ TAG -->
+  <div class="col-md-6">
+    <h4>Tags</h4>
+    <form method="POST" action="{% url 'tags' %}">
+      {% csrf_token %}
+      <input type="hidden" name="model" value="tag">
+      <div class="input-group mb-3">
+        <input type="text" class="form-control" name="name" placeholder="เพิ่ม Tag ใหม่" required>
+        <button class="btn btn-primary" type="submit">เพิ่ม</button>
+      </div>
+    </form>
+
+    <ul class="list-group">
+      {% for tag in tags %}
+      <li class="list-group-item d-flex justify-content-between align-items-center">
+        {{ tag.name }}
+        <span>
+          <a href="{% url 'edit-tag-category' 'tag' tag.id %}" class="btn btn-sm btn-outline-secondary">แก้ไข</a>
+          <a href="{% url 'delete-tag-category' 'tag' tag.id %}" class="btn btn-sm btn-outline-danger"
+            onclick="return confirm('ยืนยันการลบแท็กนี้?')">ลบ</a>
+        </span>
+      </li>
+      {% empty %}
+      <li class="list-group-item text-muted text-center">ไม่มีแท็ก</li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  <div class="col-md-6">
+    <h4>Categories</h4>
+    <form method="POST" action="{% url 'tags' %}">
+      {% csrf_token %}
+      <input type="hidden" name="model" value="category">
+      <div class="input-group mb-3">
+        <input type="text" class="form-control" name="name" placeholder="เพิ่ม Category ใหม่" required>
+        <button class="btn btn-primary" type="submit">เพิ่ม</button>
+      </div>
+    </form>
+
+    <ul class="list-group">
+      {% for c in categories %}
+      <li class="list-group-item d-flex justify-content-between align-items-center">
+        {{ c.name }}
+        <span>
+          <a href="{% url 'edit-tag-category' 'category' c.id %}" class="btn btn-sm btn-outline-secondary">แก้ไข</a>
+          <a href="{% url 'delete-tag-category' 'category' c.id %}" class="btn btn-sm btn-outline-danger"
+            onclick="return confirm('ยืนยันการลบหมวดหมู่นี้?')">ลบ</a>
+        </span>
+      </li>
+      {% empty %}
+      <li class="list-group-item text-muted text-center">ไม่มีหมวดหมู่</li>
+      {% endfor %}
+    </ul>
+  </div>
+</div>
+{% endblock %}

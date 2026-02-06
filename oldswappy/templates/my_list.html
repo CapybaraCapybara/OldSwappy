@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}My Listings{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h4 mb-0">รายการของฉัน</h1>
+  <a href="{% url 'create-listing' %}" class="btn btn-primary"> สร้างรายการ</a>
+</div>
+
+<div class="row g-4">
+  {% for item in listings %}
+    {% with img=item.images.all.0 %}
+    <div class="col-12 col-sm-6 col-lg-4">
+      <div class="card h-100 shadow-sm">
+        {% if img %}
+          <img src="{{ img.image.url }}" class="card-img-top" alt="">
+        {% else %}
+          <img src="https://picsum.photos/seed/{{ item.id }}/640/360" class="card-img-top" alt="">
+        {% endif %}
+        <div class="card-body d-flex flex-column">
+          <h6 class="card-title mb-1 text-truncate">{{ item.title }}</h6>
+          <div class="text-muted small mb-2">
+            {{ item.get_condition_display }} • {{ item.created_at|date:"d M Y H:i" }}
+          </div>
+          <div class="mt-auto">
+            {% if item.id %}
+              <a href="{% url 'listing-detail' item.id %}" class="btn btn-outline-primary w-100">รายละเอียด</a>
+            {% else %}
+              <button class="btn btn-secondary w-100" disabled>ไม่มีข้อมูล</button>
+            {% endif %}
+            <div class="mt-auto d-flex gap-2 justify-content-center ">
+              <a href="{% url 'edit-listing' item.id %}" class="btn btn-outline-warning w-50">แก้ไข</a>
+
+              <form method="post" action="{% url 'delete-listing' item.id %}" class="w-50" onsubmit="return confirm('คุณต้องการลบรายการนี้หรือไม่?')">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-outline-danger w-100">ลบ</button>
+              </form>           
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% endwith %}
+  {% empty %}
+    <div class="col-12 text-center text-muted">ยังไม่มีรายการของฉัน</div>
+  {% endfor %}
+  <div class="mt-4">
+      <a href="{% url 'home' %}" class="btn btn-outline-primary">
+        ← กลับไปหน้าหลัก
+      </a>
+  </div>
+</div>
+{% endblock %}

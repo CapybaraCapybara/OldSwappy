@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}ขอแลกเปลี่ยน{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+
+  {% if messages %}
+  <div class="mb-4">
+    {% for message in messages %}
+    <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+      {{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <h2 class="mb-4 text-orange-500">ขอแลกเปลี่ยนกับ "{{ target_listing.title }}"</h2>
+
+  <form method="POST">
+    {% csrf_token %}
+    <div class="mb-3">
+      <label class="form-label">ของที่จะนำมาแลก</label>
+      <select name="requester_listing" class="form-select" required>
+        <option value="">-- เลือกของของคุณ --</option>
+        {% for item in my_listings %}
+        <option value="{{ item.id }}">{{ item.title }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">ข้อความถึงเจ้าของประกาศ</label>
+      <textarea name="message" class="form-control" rows="3" placeholder="ข้อความถึงเจ้าของประกาศ (ถ้ามี)"></textarea>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">ส่วนต่างราคา (บาท)</label>
+      <input type="number" name="cash_delta" class="form-control" min="0" value="0">
+    </div>
+
+    <button type="submit" class="btn btn-primary">ส่งคำขอแลกเปลี่ยน</button>
+  </form>
+
+  <div class="mt-4">
+    <a href="{% url 'listing-detail' target_listing.id %}" class="text-decoration-none text-muted">←
+      กลับไปยังรายละเอียดประกาศ</a>
+  </div>
+
+</div>
+{% endblock %}

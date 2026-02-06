@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}ประวัติการแลกเปลี่ยนทั้งหมด{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">ประวัติการแลกเปลี่ยนทั้งหมด</h2>
+
+<table class="table table-striped align-middle">
+  <thead class="table-primary">
+    <tr>
+      <th>#</th>
+      <th>ผู้ขอแลก</th>
+      <th>ผู้ตอบรับ</th>
+      <th>สิ่งของที่เสนอ</th>
+      <th>สิ่งของที่รับ</th>
+      <th>เงินเพิ่มเติม</th>
+      <th>วันที่เสร็จสิ้น</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for h in histories %}
+      <tr>
+        <td>{{ forloop.counter }}</td>
+        <td>{{ h.requester.username }}</td>
+        <td>{{ h.responder.username }}</td>
+        <td>{{ h.requester_listing.title }}</td>
+        <td>{{ h.target_listing.title }}</td>
+        <td>{{ h.cash_delta|default:0 }}</td>
+        <td>{{ h.completed_at|date:"d M Y H:i" }}</td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="7" class="text-center text-muted">ยังไม่มีประวัติการแลกเปลี่ยน</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

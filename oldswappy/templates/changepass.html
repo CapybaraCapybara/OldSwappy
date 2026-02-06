@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}ตั้งรหัสผ่านใหม่{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6 col-lg-5">
+    <div class="card shadow-sm border-0">
+      <div class="card-body p-4">
+        {% if success %}
+        <div class="text-center my-4">
+          <div class="mb-3 text-success fs-1">
+            <i class="bi bi-check-circle-fill"></i>
+          </div>
+          <h5 class="fw-semibold text-success">ตั้งรหัสผ่านใหม่เรียบร้อย</h5>
+          <p class="text-muted small">คุณสามารถเข้าสู่ระบบด้วยรหัสใหม่นี้ได้เลย</p>
+          <a href="{% url 'login' %}" class="btn btn-primary mt-2">กลับไปหน้าเข้าสู่ระบบ</a>
+        </div>
+        {% else %}
+        <h4 class="text-center mb-3">ตั้งรหัสผ่านใหม่</h4>
+        <form method="post" novalidate>
+          {% csrf_token %}
+
+          {% if form.non_field_errors %}
+          <div class="alert alert-danger small">
+            {{ form.non_field_errors }}
+          </div>
+          {% endif %}
+
+          <div class="mb-3">
+            <label class="form-label">ชื่อผู้ใช้</label>
+            {{ form.username }}
+            <div class="text-danger small">{{ e }}</div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">รหัสผ่านใหม่</label>
+            {{ form.new_password }}
+            <div class="text-danger small">{{ e }}</div>
+
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">ยืนยันรหัสผ่านใหม่</label>
+            {{ form.confirm_password }}
+            <div class="text-danger small">{{ e }}</div>
+          </div>
+
+          <div class="d-grid">
+            <button type="submit" class="btn btn-primary">บันทึกรหัสผ่านใหม่</button>
+          </div>
+
+          <div class="text-center small mt-3">
+            <a href="{% url 'login' %}" class="text-decoration-none">ย้อนกลับหน้าเข้าสู่ระบบ</a>
+          </div>
+        </form>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

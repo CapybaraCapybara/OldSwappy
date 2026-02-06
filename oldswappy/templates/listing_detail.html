@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ listing.title }} • Oldswappy{% endblock %}
+
+{% block content %}
+<div class="row">
+  <div class="col-lg-6 mb-4">
+    {% if images %}
+    <div id="carouselImages" class="carousel slide" data-bs-ride="carousel">
+      <div class="carousel-inner">
+        {% for img in images %}
+        <div class="carousel-item {% if forloop.first %}active{% endif %}">
+          <img src="{{ img.image.url }}" class="d-block w-100 rounded" alt="">
+        </div>
+        {% endfor %}
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#carouselImages" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#carouselImages" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+      </button>
+    </div>
+    {% else %}
+    <img src="https://picsum.photos/seed/{{ listing.id }}/800/450" class="w-100 rounded" alt="">
+    {% endif %}
+  </div>
+
+  <div class="col-lg-6">
+    <h2 class="mb-2">{{ listing.title }}</h2>
+    <p class="text-muted mb-1">สภาพ: {{ listing.get_condition_display }}</p>
+    <p class="text-muted mb-1">หมวดหมู่: {{ listing.category.name|default:"-" }}</p>
+    <p class="text-muted mb-3">
+      สถานะประกาศ:
+      {% if listing.status == "active" %}
+      <span class="badge bg-success">เปิดใช้งาน</span>
+      {% else %}
+      <span class="badge bg-secondary">ปิดประกาศ</span>
+      {% endif %}
+    </p>
+
+    <p class="lead">{{ listing.description|default:"ไม่มีคำอธิบาย" }}</p>
+
+    <hr>
+    <h5>
+      ราคาอ้างอิง:
+      <span class="text-primary">{{ listing.reference_price|default:0 }} บาท</span>
+    </h5>
+    <hr>
+
+    {% if profile %}
+    <div class="mt-3">
+      <h6>ผู้โพสต์:</h6>
+      <p class="mb-0">{{ profile.display_name|default:listing.owner.username }}</p>
+      {% if profile.phone %}
+      <p class="mb-0 text-muted">เบอร์ติดต่อ: {{ profile.phone }}</p>
+      {% endif %}
+      <p class="mb-0 text-muted">อีเมล: {{ listing.owner.email }}</p>
+    </div>
+    {% endif %}
+
+    <div class="mt-4">
+      {% if user.is_authenticated %}
+      <a href="{% url 'my_list' %}" class="btn btn-outline-secondary">
+        ← กลับหน้าก่อนหน้า
+      </a>
+      {%else%}
+      <a href="{% url 'home' %}" class="btn btn-outline-secondary">
+        ← กลับหน้าหลัก
+      </a>
+      {% endif %}
+    </div>
+
+    {% if user.is_authenticated and user != listing.owner %}
+    <div class="mt-4">
+      <a href="{% url 'create-swap' listing.id %}" class="btn btn-outline-primary">
+        ขอแลกเปลี่ยน
+      </a>
+    </div>
+    {% endif %}
+
+  </div>
+</div>
+{% endblock %}

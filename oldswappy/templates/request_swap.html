@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Request Swap{% endblock %}
+
+{% block content %}
+{% if messages %}
+<div class="mb-4">
+  {% for message in messages %}
+  <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+    {{ message }}
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+<h2 class="text-2xl font-semibold mb-4 text-orange-500">คำขอแลกเปลี่ยนที่ได้รับ</h2>
+
+<div class="overflow-x-auto bg-white rounded-lg shadow border border-orange-100">
+  <table class="min-w-full divide-y divide-orange-100">
+    <thead class="bg-orange-100 text-left text-sm font-semibold text-gray-700">
+      <tr>
+        <th class="px-4 py-3">ลำดับ</th>
+        <th class="px-4 py-3">วันที่ขอ</th>
+        <th class="px-4 py-3">ของที่ประกาศหาแลก</th>
+        <th class="px-4 py-3">ราคาประเมิน (บาท)</th>
+        <th class="px-4 py-3">ชื่อผู้ส่งคำขอแลกเปลี่ยน</th>
+        <th class="px-4 py-3">ของที่นำมาแลก</th>
+        <th class="px-4 py-3">ส่วนต่าง (บาท)</th>
+        <th class="px-4 py-3 text-center">แลกเปลี่ยน</th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-gray-100 text-sm">
+      {% for s in swaps %}
+      <tr class="hover:bg-orange-50 transition">
+        <td class="px-4 py-3">{{ forloop.counter }}</td>
+        <td class="px-4 py-3">{{ s.created_at|date:"d M Y H:i" }}</td>
+        <td class="px-4 py-3">{{ s.target_listing.title }}</td>
+        <td class="px-4 py-3">{{ s.target_listing.reference_price }}</td>
+        <td class="px-4 py-3">{{ s.requester.username }} ({{ s.requester.profile.phones }})</td>
+        <td class="px-4 py-3">{{ s.requester_listing.title }}</td>
+        <td class="px-4 py-3">{{ s.cash_delta }}</td>
+        <td class="px-4 py-3 text-center">
+          {% if s.status == "pending" %}
+          <div class="d-flex justify-content-center gap-2">
+            <form method="post" class="d-inline">
+              {% csrf_token %}
+              <input type="hidden" name="swap_id" value="{{ s.id }}">
+              <input type="hidden" name="action" value="accept">
+              <button type="submit" onclick="return confirm('ยืนยันการแลกเปลี่ยนกับ {{ s.requester.username }}?')"
+                class="btn btn-success btn-sm d-flex align-items-center gap-1">
+                รับแลก
+              </button>
+            </form>
+            <form method="post" class="d-inline">
+              {% csrf_token %}
+              <input type="hidden" name="swap_id" value="{{ s.id }}">
+              <input type="hidden" name="action" value="decline">
+              <button type="submit" onclick="return confirm('คุณต้องการปฏิเสธคำขอนี้หรือไม่?')"
+                class="btn btn-outline-danger btn-sm d-flex align-items-center gap-1">
+                ปฏิเสธ
+              </button>
+            </form>
+          </div>
+          {% elif s.status == "accepted" %}
+          <span class="badge bg-success">ยอมรับแล้ว</span>
+          {% elif s.status == "declined" %}
+          <span class="badge bg-secondary">ปฏิเสธแล้ว</span>
+          {% endif %}
+        </td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="7" class="text-center text-gray-400 px-4 py-6">ยังไม่มีคำขอแลกเปลี่ยน</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
